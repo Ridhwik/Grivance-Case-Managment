@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sn_case_type">
+    <sn_case_type action="INSERT_OR_UPDATE">
+        <case_type_table>x_617936_grievan_0_grievance_case</case_type_table>
+        <category>4</category>
+        <internal_name>x_617936_grievan_0.x_617936_grievan_0_grievance_case</internal_name>
+        <short_description>Cases related to Patient Grievance</short_description>
+        <subtype/>
+        <sys_class_name>sn_case_type</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-11-26 12:58:59</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_id>7d8345a947709b10273a565a516d4361</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_617936_grievan_0_grievance_case</sys_name>
+        <sys_package display_value="Grievances Case Management" source="x_617936_grievan_0">f52478b547581310273a565a516d43b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Grievances Case Management">f52478b547581310273a565a516d43b5</sys_scope>
+        <sys_update_name>sn_case_type_7d8345a947709b10273a565a516d4361</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-11-26 12:58:59</sys_updated_on>
+    </sn_case_type>
+</record_update>
