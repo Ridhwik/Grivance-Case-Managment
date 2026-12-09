@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script">
+    <sys_script action="INSERT_OR_UPDATE">
+        <abort_action>false</abort_action>
+        <access>package_private</access>
+        <action_delete>false</action_delete>
+        <action_insert>true</action_insert>
+        <action_query>false</action_query>
+        <action_update>false</action_update>
+        <active>true</active>
+        <add_message>false</add_message>
+        <advanced>true</advanced>
+        <change_fields>false</change_fields>
+        <client_callable>false</client_callable>
+        <collection>x_617936_grievan_0_grievance_case</collection>
+        <condition/>
+        <description>VR-C1: Validates on insert that u_hospital matches receptionist_cashier staff hospital (if applicable) and that any populated Grievance Details references belong to the selected u_hospital and u_patient.</description>
+        <execute_function>false</execute_function>
+        <filter_condition/>
+        <is_rest>false</is_rest>
+        <message/>
+        <name>Validate Case Hospital</name>
+        <order>100</order>
+        <priority>100</priority>
+        <rest_method/>
+        <rest_method_text/>
+        <rest_service/>
+        <rest_service_text/>
+        <rest_variables/>
+        <role_conditions/>
+        <script><![CDATA[(function executeRule(current, previous /*null when async*/) {
+    var helper = new x_2223823_apollo_0.CaseHospitalHelper();
+    var errors = helper.validateCaseHospitalAndRefs(
+        current.getValue('u_hospital'),
+        current.getValue('u_patient'),
+        gs.getUserID(),
+        {
+            admission: current.getValue('admission'),
+            appointment: current.getValue('appointment'),
+            invoice: current.getValue('invoice'),
+            lab_test_result: current.getValue('lab_test_result')
+        }
+    );
+
+    if (errors && errors.length > 0) {
+        for (var i = 0; i < errors.length; i++) {
+            gs.addErrorMessage(errors[i]);
+        }
+        current.setAbortAction(true);
+    }
+})(current, previous);]]></script>
+        <sys_class_name>sys_script</sys_class_name>
+        <sys_created_by>jenish.jain</sys_created_by>
+        <sys_created_on>2026-12-04 11:46:54</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>85504ec847c1df50273a565a516d43e5</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Validate Case Hospital</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Grievances Case Management" source="x_617936_grievan_0">f52478b547581310273a565a516d43b5</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Grievances Case Management">f52478b547581310273a565a516d43b5</sys_scope>
+        <sys_update_name>sys_script_85504ec847c1df50273a565a516d43e5</sys_update_name>
+        <sys_updated_by>jenish.jain</sys_updated_by>
+        <sys_updated_on>2026-12-04 11:46:54</sys_updated_on>
+        <template/>
+        <when>before</when>
+    </sys_script>
+    <sys_translated_text action="delete_multiple" query="documentkey=85504ec847c1df50273a565a516d43e5"/>
+</record_update>

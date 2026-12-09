@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?><database>
     <element attributes="enforce_dot_walk_cross_scope_access=true" db_object_id="81057c7947581310273a565a516d4397" extends="sn_customerservice_case" label="Grievance Case" max_length="40" name="x_617936_grievan_0_grievance_case" type="collection">
-        <element attributes="edge_encryption_enabled=true" label="Related record" max_length="255" name="related_record" type="document_id"/>
         <element attributes="edge_encryption_enabled=true" label="Escalated" max_length="40" name="escalated" type="boolean"/>
+        <element attributes="edge_encryption_enabled=true" label="Related record" max_length="255" name="related_record" type="document_id"/>
+        <element label="Lab Test Result" max_length="32" name="lab_test_result" reference="x_2223823_apollo_0_lab_test_result" reference_qual="javascript:(current.u_patient &amp;&amp; current.u_hospital) ? ('patient=' + current.u_patient + '^hospital=' + current.u_hospital) : 'sys_idIN'" type="reference" use_reference_qualifier="advanced"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Admission" max_length="32" name="admission" reference="x_2223823_apollo_0_admissions" reference_qual="javascript:(current.u_patient &amp;&amp; current.u_hospital) ? ('patient=' + current.u_patient + '^hospital=' + current.u_hospital) : 'sys_idIN'" type="reference" use_reference_qualifier="advanced"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Invoice" max_length="32" name="invoice" reference="x_2223823_apollo_0_invoice" reference_qual="javascript:(current.u_patient &amp;&amp; current.u_hospital) ? ('patient=' + current.u_patient + '^hospital=' + current.u_hospital) : 'sys_idIN'" type="reference" use_reference_qualifier="advanced"/>
+        <element attributes="edge_encryption_enabled=true,encode_utf8=false" label="Appointment" max_length="32" name="appointment" reference="x_2223823_apollo_0_appointment" reference_qual="javascript:(current.u_patient &amp;&amp; current.u_hospital) ? ('patient=' + current.u_patient + '^hospital=' + current.u_hospital) : 'sys_idIN'" type="reference" use_reference_qualifier="advanced"/>
         <index name="index">
             <element name="related_record"/>
         </index>
